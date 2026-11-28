@@ -276,7 +276,9 @@ export function SecretChatWidget({
   };
 
   const acceptIncomingCall = async () => {
-    if (!incomingCall || !incomingCall.offerSdp) return;
+    if (!incomingCall) return;
+    const { offerSdp } = incomingCall;
+    if (!offerSdp) return;
     const call = incomingCall;
     setIncomingCall(null);
 
@@ -313,7 +315,7 @@ export function SecretChatWidget({
         }
       };
 
-      const offerDesc = JSON.parse(call.offerSdp) as RTCSessionDescriptionInit;
+      const offerDesc = JSON.parse(offerSdp) as RTCSessionDescriptionInit;
       await pc.setRemoteDescription(new RTCSessionDescription(offerDesc));
 
       const answer = await pc.createAnswer();
